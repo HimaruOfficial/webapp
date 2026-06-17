@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HimaruSetup - Katalog & Portofolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    
+    /* Latar Belakang Animasi Airflow & Tech Grid */
+    body { 
+      color: #1f2937; 
+      background: 
+        radial-gradient(rgba(16, 185, 129, 0.15) 1px, transparent 1px),
+        linear-gradient(-45deg, #f8fafc, #e2e8f0, #d1fae5, #ecfdf5);
+      background-size: 20px 20px, 400% 400%;
+      background-position: 0 0, 0% 50%;
+      animation: gerakBackground 15s ease infinite;
+      overflow-x: hidden; /* Mencegah scroll menyamping */
+    }
+
+    @keyframes gerakBackground {
+      0% { background-position: 0 0, 0% 50%; }
+      50% { background-position: 0 0, 100% 50%; }
+      100% { background-position: 0 0, 0% 50%; }
+    }
+    
+    /* CSS untuk Logo Animasi (Back to Top) */
+.logo-btn {
+  width: 160px;
+  height: 50px;
+  overflow: hidden;
+  border: none;
+  color: #10b981; /* Warna hijau khas Anda */
+  background: none;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.logo-btn > div,
+.logo-btn > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.logo-btn .clone > *,
+.logo-btn .text > * {
+  font-size: 1.3rem;
+  font-weight: bold;
+  transition: 0.2s;
+  margin-left: 4px;
+}
+
+.logo-btn .clone > * {
+  transform: translateY(60px);
+}
+
+.logo-btn:hover .clone > * {
+  transform: translateY(0px);
+  transition: all 0.2s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
+}
+
+.logo-btn:hover .text > * {
+  transform: translateY(-60px);
+  transition: all 0.2s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
+}
+
+/* Delay animasi untuk setiap kata */
+.logo-btn:hover .clone > :nth-child(1) { transition-delay: 0.15s; }
+.logo-btn:hover .clone > :nth-child(2) { transition-delay: 0.2s; }
+
+/* Icon style */
+.logo-btn svg {
+  width: 20px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(-50deg);
+  transition: 0.2s ease-out;
+}
+
+.logo-btn:hover svg {
+  transform: translateY(-50%) rotate(0deg); /* Icon tegak saat hover */
+}
+
+/* Pengaturan Mobile */
+@media (max-width: 640px) {
+  .logo-btn {
+    width: 110px; /* Ukuran lebih kecil di HP */
+  }
+  .logo-btn .clone > *, 
+  .logo-btn .text > * {
+    font-size: 1rem; /* Font lebih kecil di HP */
+  }
+}
+    /* Navbar */
+    header { 
+      background-color: #1f2937; 
+      color: white; 
+      position: sticky; 
+      top: 0; 
+      z-index: 100; /* Harus lebih besar dari sidebar */
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2); 
+    }
+    nav { 
+      max-width: 1100px; 
+      margin: 0 auto; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 1rem; 
+    }
+    /* CSS untuk Logo Animasi (Back to Top) */
+.logo-btn {
+  width: 160px;
+  height: 50px;
+  overflow: hidden;
+  border: none;
+  color: #10b981; /* Warna hijau khas Anda */
+  background: none;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.logo-btn > div,
+.logo-btn > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.logo-btn .clone > *,
+.logo-btn .text > * {
+  font-size: 1.3rem;
+  font-weight: bold;
+  transition: 0.2s;
+  margin-left: 4px;
+}
+
+.logo-btn .clone > * {
+  transform: translateY(60px);
+}
+
+.logo-btn:hover .clone > * {
+  transform: translateY(0px);
+  transition: all 0.2s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
+}
+
+.logo-btn:hover .text > * {
+  transform: translateY(-60px);
+  transition: all 0.2s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
+}
+
+/* Delay animasi untuk setiap kata */
+.logo-btn:hover .clone > :nth-child(1) { transition-delay: 0.15s; }
+.logo-btn:hover .clone > :nth-child(2) { transition-delay: 0.2s; }
+
+/* Icon style */
+.logo-btn svg {
+  width: 20px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(-50deg);
+  transition: 0.2s ease-out;
+}
+
+.logo-btn:hover svg {
+  transform: translateY(-50%) rotate(0deg); /* Icon tegak saat hover */
+}
+
+/* Pengaturan Mobile */
+@media (max-width: 640px) {
+  .logo-btn {
+    width: 110px; /* Ukuran lebih kecil di HP */
+  }
+  .logo-btn .clone > *, 
+  .logo-btn .text > * {
+    font-size: 1rem; /* Font lebih kecil di HP */
+  }
+}
+    
+    /* ========================================
+    CSS Animasi Uiverse.io untuk Tombol Menu
+    ========================================
+    */
+    .btn-uiverse {
+      width: 130px; 
+      height: 40px;
+      border-radius: 8px;
+      border: none;
+      transition: all 0.5s ease-in-out;
+      font-size: 14px; 
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      background: #040f16;
+      color: #f5f5f5;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-uiverse:hover { box-shadow: 0 0 15px 0px #10b98180; }
+    
+    .btn-uiverse .icon {
+      position: absolute;
+      height: 40px;
+      width: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.5s;
+    }
+
+    .btn-uiverse .text {
+      transform: translateX(45px);
+      transition: all 0.5s;
+      white-space: nowrap;
+    }
+
+    .btn-uiverse:hover .icon { width: 130px; }
+    .btn-uiverse:hover .text { opacity: 0; }
+    .btn-uiverse:active .icon { transform: scale(0.85); }
+
+    /* ========================================
+    CSS SIDEBAR MENU (MENU DI PINGGIR)
+    ========================================
+    */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -280px; /* Sembunyi di luar layar kanan */
+      width: 280px;
+      height: 100vh;
+      background: #111827;
+      box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+      z-index: 99; /* Tepat di bawah header */
+      transition: right 0.4s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      padding-top: 80px; /* Beri ruang agar tidak tertutup header */
+    }
+    .sidebar.open {
+      right: 0; /* Muncul ke layar */
+    }
+    .sidebar a {
+      padding: 1.2rem 2rem;
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-bottom: 1px solid #1f2937;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: #1f2937;
+      color: #10b981;
+      padding-left: 2.5rem; /* Efek bergeser ke dalam saat dihover */
+    }
+    .sidebar a.digital-link {
+      color: #10b981; /* Warna khusus produk digital */
+    }
+
+    /* Overlay (Latar Belakang Gelap saat Menu Terbuka) */
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 98;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+    }
+    .menu-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    /* ======================================== */
+
+    /* Konten Container */
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; padding-bottom: 5rem; }
+    section { display: none; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    section.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+    section#home { background: transparent; box-shadow: none; padding: 0; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    /* UI KATEGORI UTAMA */
+    .categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 1rem; margin-bottom: 2rem; justify-items: center; }
+    .cat-btn { display: flex; flex-direction: column; align-items: center; background: transparent; border: none; cursor: pointer; gap: 0.5rem; width: 100%; }
+    .cat-icon-wrapper { width: 60px; height: 60px; background: #e6f6ec; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: #047857; transition: all 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .cat-btn.active .cat-icon-wrapper, .cat-btn:hover .cat-icon-wrapper { background: #10b981; color: white; transform: translateY(-4px); box-shadow: 0 8px 15px rgba(16, 185, 129, 0.3); }
+    .cat-text { font-size: 0.75rem; font-weight: 600; color: #4b5563; text-align: center; line-height: 1.2; }
+    
+    /* Section Testimoni di Beranda */
+    .testi-section { margin-top: 3rem; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #e5e7eb; }
+    .testi-title { font-size: 1.5rem; color: #1f2937; text-align: center; margin-bottom: 1.5rem; font-weight: 700; }
+    .testi-title span { color: #10b981; }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .testi-card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 1.25rem; border-radius: 10px; display: flex; flex-direction: column; gap: 0.75rem; transition: transform 0.2s; }
+    .testi-card:hover { transform: translateY(-2px); }
+    .testi-profile { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; }
+    .testi-info h4 { font-size: 0.95rem; color: #1f2937; font-weight: 600; }
+    .testi-info span { font-size: 0.75rem; color: #6b7280; }
+    .testi-stars { color: #f59e0b; font-size: 0.9rem; }
+    .testi-comment { font-size: 0.9rem; color: #4b5563; line-height: 1.5; font-style: italic; }
+    
+    /* UI SUBKATEGORI */
+    .subcategories { display: none; flex-direction: column; background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); overflow: hidden; margin-bottom: 2rem; border: 1px solid #f3f4f6; }
+    .sub-cat-btn { display: flex; align-items: center; padding: 1rem 1.2rem; background: transparent; border: none; border-bottom: 1px solid #f3f4f6; cursor: pointer; transition: background 0.2s; width: 100%; text-align: left; }
+    .sub-cat-btn:last-child { border-bottom: none; }
+    .sub-cat-btn:hover, .sub-cat-btn.active { background: #f9fafb; }
+    .sub-cat-icon { width: 42px; height: 42px; background: #e6f6ec; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #047857; margin-right: 1rem; }
+    .sub-cat-btn.active .sub-cat-icon { background: #10b981; color: white; }
+    .sub-cat-text { flex: 1; font-weight: 600; font-size: 0.95rem; color: #1f2937; }
+    .sub-cat-chevron { color: #9ca3af; width: 20px; height: 20px; transition: color 0.2s; }
+    .sub-cat-btn:hover .sub-cat-chevron { color: #10b981; }
+
+    /* Grid Produk */
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+    .product-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    .product-title { font-size: 1.1rem; margin-bottom: 0.5rem; color: #111827; }
+    .product-tags { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+    .product-cat { font-size: 0.75rem; color: #047857; background: #d1fae5; padding: 0.25rem 0.5rem; border-radius: 4px; align-self: flex-start; font-weight: bold; }
+    .product-subcat { font-size: 0.7rem; color: #4b5563; background: #e5e7eb; padding: 0.25rem 0.5rem; border-radius: 4px; align-self: flex-start; }
+    .product-link { display: block; text-align: center; background: #10b981; color: white; padding: 0.6rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
+    .product-link:hover { background: #059669; }
+    
+    /* Overlay Floating Button Donasi */
+    .floating-donasi { position: fixed; bottom: 25px; right: 25px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 0.8rem 1.2rem; border-radius: 50px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); z-index: 1000; transition: transform 0.2s, box-shadow 0.2s; }
+    .floating-donasi:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.6); }
+
+    /* Media Queries HP */
+    @media (max-width: 640px) {
+      .categories { grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+      .cat-icon-wrapper { width: 50px; height: 50px; border-radius: 14px; }
+      .cat-text { font-size: 0.65rem; }
+      .floating-donasi { bottom: 15px; right: 15px; font-size: 0.9rem; padding: 0.6rem 1rem; }
+    }
+    
+.copy-btn {
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copy-btn:hover {
+  background-color: #e5e7eb !important;
+  transform: scale(1.05);
+}
+
+.copy-btn:active {
+  transform: scale(0.95);
+}
+
+    /* Footer Copyright */
+    footer { text-align: center; padding: 2rem 1rem 1rem 1rem; margin-top: 3rem; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 0.9rem; }
+    footer p { margin-bottom: 0.3rem; }
+    footer .highlight { color: #10b981; font-weight: 600; }
+
+
+    .brutalist-btn {
+  --button_radius: 0.75em;
+  --button_color: #10b981; /* Warna hijau khas HimaruSetup */
+  --button_outline_color: #064e3b; /* Warna gelap untuk outline */
+  --hover_offset: 4px;
+  --active_offset: 2px;
+  --shadow_color: rgba(0, 0, 0, 0.3);
+
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  width: 220px;
+  border-radius: var(--button_radius);
+  background: var(--button_outline_color);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  margin: 20px auto; /* Agar posisi di tengah */
+  display: block;
+}
+
+.brutalist-btn .button_top {
+  display: block;
+  box-sizing: border-box;
+  border: 3px solid var(--button_outline_color);
+  border-radius: var(--button_radius);
+  padding: 0.75em 1.5em;
+  background: var(--button_color);
+  color: #ffffff;
+  transform: translateY(-0.2em);
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.brutalist-btn:hover {
+  box-shadow: var(--hover_offset) var(--hover_offset) 0 var(--shadow_color);
+  transform: translate(calc(-1 * var(--hover_offset)), calc(-1 * var(--hover_offset)));
+}
+
+.brutalist-btn:hover .button_top {
+  transform: translateY(-0.33em);
+}
+
+.brutalist-btn:active .button_top {
+  transform: translateY(0);
+}
+
+.brutalist-btn:active {
+  box-shadow: var(--active_offset) var(--active_offset) 0 var(--shadow_color);
+  transform: translate(calc(-1 * var(--active_offset)), calc(-1 * var(--active_offset)));
+}
+
+.brutalist-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--button_outline_color), inset 0 0 0 2px var(--button_color);
+}
+
+/* Animasi Shake */
+@keyframes brutalistShake {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-2px) translateY(-2px) rotate(-1deg); }
+  75% { transform: translateX(2px) translateY(2px) rotate(1deg); }
+}
+
+.brutalist-btn:hover {
+  animation: brutalistShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+
+.buy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #516d91;
+  background-color: #e0e8ef;
+  border: 2px solid rgba(255, 255, 255, 0.333);
+  border-radius: 40px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: -4px -2px 16px 0px #ffffff, 4px 2px 16px 0px rgb(95 157 231 / 48%);
+  width: 100%; /* Agar memenuhi lebar kartu */
+  margin-top: 10px;
+}
+
+.buy-btn:hover {
+  color: #3b506b;
+  background-color: #E5EDF5;
+  box-shadow: -2px -1px 8px 0px #ffffff, 2px 1px 8px 0px rgb(95 157 231 / 48%);
+}
+
+.buy-btn:active {
+  box-shadow: none;
+  transform: translate(0, 1px);
+}
+
+  </style>
+</head>
+<body>
+
+  <a href="https://sociabuzz.com/himaruofficialgaming/tribe" target="_blank" class="floating-donasi">
+    <svg style="width:20px;height:20px;fill:currentColor;" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    Support Donasi
+  </a>
+
+  <div class="menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+
+  <header>
+  <nav>
+    <!-- Logo dengan efek animasi Back to Top -->
+    <button class="logo-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+      <div class="text">
+        <span>Himaru</span>
+        <span>Setup</span>
+      </div>
+      <div class="clone">
+        <span>Follow</span>
+        <span>Me</span>
+      </div>
+      <svg stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="20px">
+        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linejoin="round" stroke-linecap="round"></path>
+      </svg>
+    </button>
+      
+      <button class="btn-uiverse" onclick="toggleMenu()">
+        <span class="icon">
+          <svg viewBox="0 0 175 80" width="25" height="25">
+            <rect width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+            <rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+            <rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+          </svg>
+        </span>
+        <span class="text">MENU</span>
+      </button>
+
+    </nav>
+  </header>
+
+
+
+  <div class="sidebar" id="sidebar">
+    <a onclick="showSection('home')" id="nav-home" class="active">Beranda</a>
+    <a onclick="showSection('tentang')" id="nav-tentang">Tentang Saya</a>
+    <a onclick="showSection('produk')" id="nav-produk">Produk Saya</a>
+    <a onclick="showSection('kontak')" id="nav-kontak">Kontak Saya</a>
+    <a href="https://lynk.id/himarushopdigital" target="_blank" class="digital-link">Produk Digital 🚀</a>
+  </div>
+
+  <div class="container">
+    
+    <section id="home" class="active">
+      <div style="text-align: center; padding: 4rem 2rem; background: linear-gradient(135deg, #1f2937 0%, #111827 100%); color: white; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);">
+        <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.025em;">
+          Welcome to <span style="color: #10b981;">HimaruSetup</span>
+        </h1>
+        <p style="font-size: 1.1rem; color: #d1d5db; max-width: 600px; margin: 0 auto 2rem auto; line-height: 1.6;">
+          Eksplorasi dunia gaming, racikan PC dengan airflow maksimal, dan temukan rekomendasi perlengkapan setup terbaik yang selalu ter-update secara otomatis!
+        </p>
+       <button class="brutalist-btn" data-content="Lihat Katalog" onclick="showSection('produk')">
+  <span class="button_top"> Lihat Katalog Produk </span>
+</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+        <div style="background: white; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎮</div>
+            <h3 style="color: #1f2937; margin-bottom: 0.5rem; font-size: 1.2rem;">Gaming & Live</h3>
+            <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem;">Gameplay seru Free Fire Clash Squad dan interaksi real-time bareng komunitas di TikTok.</p>
+          </div>
+          <a href="https://whatsapp.com/channel/0029VbAYAYbK0IBfrCjc8j3U" target="_blank" style="display: block; background: #1f2937; color: white; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: bold; font-size: 0.9rem; transition: background 0.2s;">
+            Join Komunitas WA
+          </a>
+        </div>
+
+        <div style="background: white; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🛒</div>
+            <h3 style="color: #1f2937; margin-bottom: 0.5rem; font-size: 1.2rem;">Rekomendasi Setup</h3>
+            <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem;">Kumpulan perlengkapan gaming, komponen PC, dan gadget pilihan yang terjamin kualitasnya.</p>
+          </div>
+          <a onclick="showSection('produk')" style="display: block; background: #1f2937; color: white; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: bold; font-size: 0.9rem; cursor: pointer; transition: background 0.2s;">
+            Lihat Produk Saya
+          </a>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); border: 2px solid #10b981; padding: 1.5rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.1); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚡</div>
+            <h3 style="color: #111827; margin-bottom: 0.5rem; font-size: 1.2rem;">HimaruShop Official</h3>
+            <p style="color: #4b5563; font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem;">Top up game, lisensi, premium apps, dan produk digital pilihan lainnya dengan proses instan.</p>
+          </div>
+          <a href="https://lynk.id/himarushopofficial" target="_blank" style="display: block; background: #10b981; color: white; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: bold; font-size: 0.9rem; transition: background 0.2s;">
+            Buka Toko Digital
+          </a>
+        </div>
+      </div>
+      
+      <div class="testi-section">
+        <h2 class="testi-title">Apa Kata <span>Komunitas & Pembeli?</span></h2>
+        
+        <div class="testi-grid">
+          
+          <div class="testi-card">
+            <div class="testi-profile">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="testi-avatar">
+              <div class="testi-info">
+                <h4>Siti Rahma</h4>
+                <span>Penonton Live Streaming</span>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★ <span style="color:#4b5563; font-size:0.8rem; font-weight:bold;">5.0</span></div>
+            <p class="testi-comment">"Mantap banget, seru live streamingnya! Apalagi pas main mode Clash Squad, gameplay-nya GG parah tapi tetap diselingi candaan. Sukses terus Bang Himaru!"</p>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-profile">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="testi-avatar">
+              <div class="testi-info">
+                <h4>Rian Hidayat</h4>
+                <span>Anggota Komunitas WA</span>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★ <span style="color:#4b5563; font-size:0.8rem; font-weight:bold;">4.8</span></div>
+            <p class="testi-comment">"Makasi bang udah selalu bagi voucher dan dana kagetnya, gua seneng bang! Tiap live atau di grup WA selalu ada aja kejutan. Buat yang lain rugi banget sih kalau gak pantengin livenya. Sukses terus bang!"</p>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-profile">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="testi-avatar">
+              <div class="testi-info">
+                <h4>Budi Santoso</h4>
+                <span>Pelanggan Game</span>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★ <span style="color:#4b5563; font-size:0.8rem; font-weight:bold;">5.0</span></div>
+            <p class="testi-comment">"Bang mantep banget racikan set pc nya bikin bluestack engga nge frame dan main epep lancar headshot terus! Barang-barang rekomendasi yang ada di katalog sini juga keren-keren parah, bikin setup kamar makin estetik. Thank you bang!"</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <h2>Tentang HimaruSetup</h2>
+      <div style="margin-top: 1rem; color: #4b5563; line-height: 1.6;">
+        <p><strong>Halo! Selamat datang di website resmi HimaruSetup.</strong></p>
+        <br>
+        <p>Saya adalah seorang livestreamer game, pemain Free Fire yang berfokus pada mode Clash Squad, dan seorang TikTok Affiliate yang aktif membagikan konten seputar dunia gaming dan hiburan.</p>
+        <br>
+        <p>Gaya bermain saya yang santai namun tetap serius diharapkan bisa membuat penonton betah menikmati live hingga akhir sesi. Dalam bermain Free Fire, saya mengandalkan strategi matang dan akurasi tembakan yang konsisten untuk mendominasi pertempuran di mode Clash Squad.</p>
+        <br>
+        <p>Sesuai dengan nama <strong>HimaruSetup</strong>, selain aktif di <i>in-game</i>, saya juga sangat antusias dengan dunia <i>hardware</i> dan perakitan PC. Saya kerap membagikan konten tentang <i>setup gaming</i>, produktivitas, serta tips meracik komponen PC (seperti mengoptimalkan <i>airflow</i> dan sistem pendingin agar suhu PC tetap stabil dan adem).</p>
+        <br>
+        <p>Melalui akun TikTok <a href="https://tiktok.com/@himarusetup" target="_blank" style="color: #10b981; text-decoration: none; font-weight: bold;">@himarusetup</a>, saya rutin melakukan siaran langsung untuk berinteraksi secara <i>real-time</i> dengan para penonton, memamerkan <i>gameplay</i>, serta berbagi tips seputar game dan perangkat <i>gaming</i>.</p>
+        <br>
+        <p>Terima kasih sudah berkunjung ke katalog saya, dan sampai jumpa di sesi <i>live streaming</i> selanjutnya!</p>
+      </div>
+    </section>
+
+    <section id="produk">
+      <h2>Produk Saya</h2>
+      <p style="color: #6b7280; margin-bottom: 1.5rem;">Silakan pilih kategori produk di bawah ini:</p>
+      
+      <div class="categories" id="category-container"></div>
+      <div class="subcategories" id="subcategory-container"></div>
+      <div class="products-grid" id="products-container">
+        <p>Memuat produk...</p>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak & Komunitas</h2>
+      <p style="margin-top: 1rem; color: #4b5563;">Mari mabar, berdiskusi soal setup PC, atau sekadar ngobrol! Anda bisa menemukan dan menghubungi saya melalui platform di bawah ini:</p>
+      
+      <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem;">
+        <a href="https://tiktok.com/@himarusetup" target="_blank" style="text-decoration: none; color: #1f2937; background: #f9fafb; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #e5e7eb; transition: all 0.2s; font-weight: 500;">
+          📱 TikTok: <span style="color: #10b981;">@himarusetup</span>
+        </a>
+        <a href="https://t.me/himarusetup" target="_blank" style="text-decoration: none; color: #1f2937; background: #f9fafb; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #e5e7eb; transition: all 0.2s; font-weight: 500;">
+          ✈️ Telegram: <span style="color: #10b981;">@himarusetup</span>
+        </a>
+        <a href="https://whatsapp.com/channel/0029VbAYAYbK0IBfrCjc8j3U" target="_blank" style="text-decoration: none; color: #1f2937; background: #f9fafb; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #e5e7eb; transition: all 0.2s; font-weight: 500;">
+          💬 Saluran WhatsApp: <span style="color: #10b981;">Join Komunitas</span>
+        </a>
+        <a href="https://github.com/rikdevweb" target="_blank" style="text-decoration: none; color: #1f2937; background: #f9fafb; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #e5e7eb; transition: all 0.2s; font-weight: 500;">
+          💻 GitHub: <span style="color: #10b981;">rikdevweb (ERIK)</span>
+        </a>
+        <div style="color: #1f2937; background: #f9fafb; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #e5e7eb; font-weight: 500;">
+          🎧 Discord: <span style="color: #10b981;">himaruofficial</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+ <div id="stats-container" style="display: flex; gap: 20px; justify-content: center; margin: 20px 0;">
+  <div style="background: #f3f4f6; padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; color: #374151; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+    📦 Total Produk: <span id="total-produk">0</span>
+  </div>
+  <div style="background: #f3f4f6; padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; color: #374151; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+    ❤️ Total Like: <span id="total-likes">0</span>
+  </div>
+</div>
+
+  <footer>
+    <p>&copy; 2026 <span class="highlight">HimaruSetup</span>. All Rights Reserved.</p>
+    <p style="font-size: 0.8rem;">Built for Gamers, Powered by Affiliate 💚</p>
+  </footer>
+
+  <script>
+    let allProducts = [];
+    let selectedCategory = "Semua";
+    let selectedSubcategory = "Semua";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwmjYv_iyRp54t7NFD4nOaqMO0w4-MWD3eqfuGZmpK1HlPGBUoKfwNkETzlSU24diDf/exec?api=true";
+
+    // FUNGSI TOGGLE SIDEBAR MENU
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('menu-overlay').classList.toggle('open');
+    }
+
+    // MAPPING SVG HERO ICONS
+    function getHeroIcon(name) {
+      const n = name.toLowerCase();
+      if(n.includes('pulsa') || n.includes('telp') || n.includes('axis') || n.includes('indosat') || n.includes('telkomsel') || n.includes('tri') || n.includes('xl')) {
+        return `<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:28px;height:28px"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" /></svg>`;
+      }
+      if(n.includes('wallet') || n.includes('dana') || n.includes('saldo')) {
+        return `<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:28px;height:28px"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H4.5A2.25 2.25 0 002.25 12v6.75A2.25 2.25 0 004.5 21h15a2.25 2.25 0 002.25-2.25V12z" /><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5h15M4.5 10.5V7.5a2.25 2.25 0 012.25-2.25h10.5a2.25 2.25 0 012.25 2.25v3" /></svg>`;
+      }
+      if(n.includes('pln') || n.includes('token') || n.includes('listrik')) {
+        return `<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:28px;height:28px"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>`;
+      }
+      if(n.includes('game') || n.includes('topup') || n.includes('voucher') || n.includes('digital')) {
+        return `<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:28px;height:28px"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a1.5 1.5 0 01-1.5 1.5H6a4.5 4.5 0 00-4.5 4.5v6.257c0 1.108.806 2.057 1.907 2.185a48.507 48.507 0 0011.186 0c1.1-.128 1.907-1.077 1.907-2.185V10.587a4.5 4.5 0 00-4.5-4.5h-3.375a1.5 1.5 0 01-1.5-1.5v0zM19.125 10.5h.375c1.243 0 2.25 1.007 2.25 2.25v2.25c0 1.243-1.007 2.25-2.25 2.25h-.375v-6.75zM12 12h.008v.008H12V12zm-3 0h.008v.008H9V12zm-3 0h.008v.008H6V12z" /></svg>`;
+      }
+      if(n.includes('wifi') || n.includes('streaming') || n.includes('internet')) {
+        return `<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:28px;height:28px"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" /></svg>`;
+      }
+      if(n === 'semua') {
+        return `<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:28px;height:28px"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>`;
+      }
+      return `<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:28px;height:28px"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>`;
+    }
+
+    function showSection(sectionId) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.sidebar a').forEach(link => link.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      document.getElementById('nav-' + sectionId).classList.add('active');
+      window.scrollTo(0,0);
+      
+      // Menutup otomatis sidebar jika menu diklik
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('menu-overlay').classList.remove('open');
+    }
+
+async function loadProducts() {
+  const container = document.getElementById('products-container');
+  try {
+    let data;
+    
+    // Mengecek apakah data sudah ada (embedded) atau harus ambil dari API
+    if (window.embeddedProducts) {
+      data = window.embeddedProducts;
+    } else if (API_URL) {
+      const response = await fetch(API_URL);
+      data = await response.json();
+    }
+    
+    // Simpan ke variabel global jika ada
+    allProducts = data;
+
+    // 1. Tampilkan produk
+    displayProducts(data);
+    
+    // 2. Generate tombol kategori
+    generateCategoryButtons();
+    
+    // 3. Update dashboard statistik (Fitur Baru)
+    updateDashboard(data);
+    
+  } catch (error) {
+    console.error("Gagal memuat produk:", error);
+    container.innerHTML = "<p>Gagal memuat produk dari database.</p>";
+  }
+}
+
+/**
+ * Fungsi untuk menghitung dan mengupdate statistik dashboard
+ */
+/**
+ * Fungsi untuk menghitung dan mengupdate statistik dashboard
+ */
+function updateDashboard(products) {
+  if (!products || products.length === 0) return;
+
+  const totalProduk = products.length;
+  // Menjumlahkan likes dari setiap produk
+  const totalLikes = products.reduce((sum, p) => sum + (parseInt(p.likes) || 0), 0);
+
+  const produkEl = document.getElementById('total-produk');
+  const likesEl = document.getElementById('total-likes');
+
+  if (produkEl) produkEl.innerText = totalProduk;
+  if (likesEl) likesEl.innerText = totalLikes.toLocaleString('id-ID'); 
+}
+
+function displayProducts(products) {
+  const container = document.getElementById('products-container');
+  if (products.length === 0) {
+    container.innerHTML = "<p style='color:#6b7280; text-align:center; grid-column: 1/-1;'>Belum ada produk di kategori ini.</p>";
+    return;
+  }
+
+  container.innerHTML = products.map((p, index) => `
+    <div class="product-card">
+      <div>
+        <h3 class="product-title">${p.nama}</h3>
+        <div class="product-tags">
+          <span class="product-cat">${p.kategori}</span>
+          ${p.subkategori ? `<span class="product-subcat">${p.subkategori}</span>` : ''}
+        </div>
+      </div>
+
+      <div style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+        <button onclick="likeProduct(this, '${p.nama}')" style="background:none; border:none; cursor:pointer; font-size: 1.2rem;">
+          🤍
+        </button>
+        <span style="font-size: 0.8rem; color: #6b7280;">${p.likes || 0} orang suka</span>
+      </div>
+
+      <button class="buy-btn" onclick="window.open('${p.link}', '_blank')">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg> 
+        Beli Sekarang
+     </button>
+
+      <button onclick="copyToClipboard('${p.link}')" class="copy-btn" title="Copy Link" style="flex: 0; padding: 12px; cursor: pointer; border-radius: 50%; border: 1px solid #ccc; background: #f3f4f6;">
+        📋
+      </button>
+      
+    </div>
+  `).join('');
+}
+    
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    // Notifikasi sederhana (bisa diganti alert atau toast)
+    alert("Link produk berhasil disalin!");
+  }).catch(err => {
+    console.error('Gagal menyalin: ', err);
+  });
+}
+
+    // Fungsi tambahan untuk tombol Like
+  async function likeProduct(btn, namaProduk) {
+  const span = btn.nextElementSibling;
+  let text = span.innerText;
+  let count = parseInt(text.replace(/[^0-9]/g, ''));
+  
+  // Update tampilan tombol dan jumlah
+  if (!btn.classList.contains('liked')) {
+    count++;
+    btn.innerText = '❤️';
+    btn.classList.add('liked');
+  } else {
+    count--;
+    btn.innerText = '🤍';
+    btn.classList.remove('liked');
+  }
+  span.innerText = count + " orang suka";
+
+  // Update Dashboard secara instan
+  const likesEl = document.getElementById('total-likes');
+  let currentTotal = parseInt(likesEl.innerText.replace(/\./g, '')) || 0;
+  likesEl.innerText = (btn.classList.contains('liked') ? currentTotal + 1 : currentTotal - 1).toLocaleString('id-ID');
+
+  // Kirim ke Google Sheets
+  try {
+    await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "addLike", nama: namaProduk, type: btn.classList.contains('liked') ? 'add' : 'remove' })
+    });
+  } catch (error) {
+    console.error("Gagal update database:", error);
+  }
+}
+
+    function generateCategoryButtons() {
+      const catContainer = document.getElementById('category-container');
+      const categories = ['Semua', ...new Set(allProducts.map(p => p.kategori).filter(Boolean))];
+      catContainer.innerHTML = categories.map(cat => {
+        return `
+          <button class="cat-btn ${cat === 'Semua' ? 'active' : ''}" onclick="filterCategory('${cat}')" id="btn-cat-${cat.replace(/\s+/g, '')}">
+            <div class="cat-icon-wrapper">${getHeroIcon(cat)}</div>
+            <span class="cat-text">${cat}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterCategory(category) {
+      selectedCategory = category;
+      selectedSubcategory = "Semua";
+
+      document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('btn-cat-' + category.replace(/\s+/g, '')).classList.add('active');
+
+      const subContainer = document.getElementById('subcategory-container');
+
+      if (category === 'Semua') {
+        subContainer.style.display = 'none';
+        displayProducts(allProducts);
+      } else {
+        const filteredProducts = allProducts.filter(p => p.kategori === category);
+        const subcategories = [...new Set(filteredProducts.map(p => p.subkategori).filter(Boolean))];
+
+        if (subcategories.length > 0) {
+          subContainer.style.display = 'flex';
+          subContainer.innerHTML = `
+            <button class="sub-cat-btn active" onclick="filterSubcategory('Semua')" id="btn-sub-Semua">
+              <div class="sub-cat-icon">${getHeroIcon('Semua')}</div>
+              <span class="sub-cat-text">Tampilkan Semua ${category}</span>
+              <svg class="sub-cat-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          ` + subcategories.map(sub => `
+            <button class="sub-cat-btn" onclick="filterSubcategory('${sub}')" id="btn-sub-${sub.replace(/\s+/g, '')}">
+              <div class="sub-cat-icon">${getHeroIcon(sub)}</div>
+              <span class="sub-cat-text">${sub}</span>
+              <svg class="sub-cat-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          `).join('');
+        } else {
+          subContainer.style.display = 'none';
+        }
+        displayProducts(filteredProducts);
+      }
+    }
+
+    function filterSubcategory(subcategory) {
+      selectedSubcategory = subcategory;
+
+      document.querySelectorAll('.sub-cat-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('btn-sub-' + subcategory.replace(/\s+/g, '')).classList.add('active');
+
+      let filtered = allProducts.filter(p => p.kategori === selectedCategory);
+      if (subcategory !== 'Semua') {
+        filtered = filtered.filter(p => p.subkategori === subcategory);
+      }
+      displayProducts(filtered);
+    }
+
+    window.onload = () => {
+      const rawData = '<?= typeof products !== "undefined" ? products : "" ?>';
+      if (rawData && rawData.trim() !== "") {
+        window.embeddedProducts = JSON.parse(rawData);
+      }
+      loadProducts();
+    };
+  </script>
+</body>
+</html>
